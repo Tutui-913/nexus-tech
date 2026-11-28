@@ -766,6 +766,611 @@
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-32', 'opacity-0');
             }, 4000);
+            {
+<style>
+  :root {
+    --nx-bg: #0b0f19;
+    --nx-surface: #111827;
+    --nx-border: rgba(56, 189, 248, 0.28);
+    --nx-primary: #38bdf8;
+    --nx-accent: #818cf8;
+    --nx-text: #f3f4f6;
+    --nx-muted: #9ca3af;
+  }
+
+  /* Bloco embutido na seção #faq */
+  .nexus-faq-cta {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(15, 23, 42, 0.9));
+    border: 1px solid var(--nx-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .nexus-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--nx-primary);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+
+  .nexus-faq-cta-text h3 {
+    margin: 0 0 0.35rem 0;
+    color: var(--nx-text);
+    font-size: 1.25rem;
+  }
+
+  .nexus-faq-cta-text p {
+    margin: 0;
+    color: var(--nx-muted);
+    font-size: 0.92rem;
+    max-width: 540px;
+  }
+
+  .nexus-faq-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .nexus-faq-chip {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--nx-text);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nexus-faq-chip:hover {
+    border-color: var(--nx-primary);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .nexus-faq-btn-primary {
+    background: linear-gradient(135deg, var(--nx-primary), var(--nx-accent));
+    color: #050811;
+    font-weight: 700;
+    border: none;
+    padding: 0.6rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nexus-faq-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Botão Flutuante */
+  #nx-chat-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--nx-primary), var(--nx-accent));
+    color: #050811;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.4);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  #nx-chat-launcher:hover {
+    transform: scale(1.06);
+  }
+
+  /* Janela do Chat */
+  #nx-chat-window {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 540px;
+    max-height: calc(100vh - 120px);
+    background: var(--nx-bg);
+    border: 1px solid var(--nx-border);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  #nx-chat-window.open {
+    display: flex;
+  }
+
+  .nx-header {
+    background: var(--nx-surface);
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--nx-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nx-header-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .nx-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+  }
+
+  .nx-header-title {
+    color: var(--nx-text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .nx-header-sub {
+    color: var(--nx-muted);
+    font-size: 0.75rem;
+    margin: 0;
+  }
+
+  .nx-header-btns button {
+    background: transparent;
+    border: none;
+    color: var(--nx-muted);
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .nx-header-btns button:hover {
+    color: var(--nx-primary);
+  }
+
+  /* Painel de Configuração API Key */
+  #nx-settings-panel {
+    display: none;
+    background: #0f172a;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--nx-border);
+    font-size: 0.8rem;
+    color: var(--nx-text);
+  }
+
+  #nx-settings-panel.open {
+    display: block;
+  }
+
+  #nx-settings-panel input,
+  #nx-settings-panel select {
+    width: 100%;
+    margin-top: 0.35rem;
+    margin-bottom: 0.6rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--nx-bg);
+    color: var(--nx-text);
+    font-size: 0.8rem;
+    box-sizing: border-box;
+  }
+
+  .nx-save-btn {
+    width: 100%;
+    padding: 0.45rem;
+    border-radius: 8px;
+    border: none;
+    background: var(--nx-primary);
+    color: #050811;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Área de Mensagens */
+  #nx-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nx-msg {
+    max-width: 85%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+
+  .nx-msg.bot {
+    align-self: flex-start;
+    background: var(--nx-surface);
+    color: var(--nx-text);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-left-radius: 4px;
+  }
+
+  .nx-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--nx-primary), var(--nx-accent));
+    color: #050811;
+    font-weight: 500;
+    border-bottom-right-radius: 4px;
+  }
+
+  .nx-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 1rem 0.6rem 1rem;
+  }
+
+  .nx-pill {
+    font-size: 0.75rem;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--nx-primary);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+  }
+
+  .nx-pill:hover {
+    background: rgba(56, 189, 248, 0.22);
+  }
+
+  /* Input */
+  .nx-input-area {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--nx-surface);
+    border-top: 1px solid var(--nx-border);
+  }
+
+  #nx-user-input {
+    flex: 1;
+    background: var(--nx-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+    color: var(--nx-text);
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  #nx-user-input:focus {
+    border-color: var(--nx-primary);
+  }
+
+  #nx-send-btn {
+    background: var(--nx-primary);
+    color: #050811;
+    border: none;
+    border-radius: 10px;
+    padding: 0 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+
+<div class="nexus-faq-cta">
+  <div class="nexus-faq-cta-text">
+    <span class="nexus-badge">IA NEXUS • SUPORTE 24/7</span>
+    <h3>Não encontrou sua dúvida no FAQ?</h3>
+    <p>Pergunte diretamente à nossa Assistente Virtual treinada com as especificações técnicas da coleção 2026.</p>
+  </div>
+  <div class="nexus-faq-cta-actions">
+    <button type="button" class="nexus-faq-chip" onclick="abrirNexusChat('Quais são os preços e prazos da Pré-Venda VIP?')">
+      Preços e Entrega VIP
+    </button>
+    <button type="button" class="nexus-faq-chip" onclick="abrirNexusChat('A Camiseta Spider Flex pode ser lavada na máquina?')">
+      Lavagem Spider Flex
+    </button>
+    <button type="button" class="nexus-faq-chip" onclick="abrirNexusChat('Como funciona a bateria e recarga do Tênis McFly?')">
+      Bateria Tênis McFly
+    </button>
+    <button type="button" class="nexus-faq-btn-primary" onclick="abrirNexusChat()">
+      💬 Abrir Assistente Virtual
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+
+  const BASE_CONHECIMENTO_OFICIAL = `
+NEXUS INNOVATIONS (NEXUS.TECH) — Lote Limitado Global • Lançamento 2026
+1. Modu-Desk (Produtividade Smart) — Pré-Venda VIP: R$ 899,00
+   - Gaveta organizadora smart modular com conexões magnéticas Click-N-Stack (transmitem dados e energia entre módulos; apenas a base usa USB-C).
+   - Display E-Ink Touch para etiquetas digitais (Contratos, Faturas, Sigiloso), sincronização Wi-Fi/Bluetooth e LED Find-My-Doc.
+2. Camiseta Spider Flex (Moda Geek & Saúde) — Pré-Venda VIP: R$ 449,00
+   - Tecido biomimético com compressão ergonômica para correção postural em tempo real.
+   - Tecido termocrômico reativo que muda de uniforme via app (Clássico, Black Suit, Stark Tech).
+   - Pode ser lavada na máquina (certificação IP68): basta remover o módulo Bluetooth magnético antes da lavagem em ciclo delicado.
+3. Tênis McFly (Calçados Inteligentes) — Pré-Venda VIP: R$ 1.299,00
+   - Sistema Power Laces: ajusta automaticamente ao bater um calcanhar contra o outro, com palmilhas biométricas para pés assimétricos.
+   - Recarga por indução magnética: 2 horas de carga garantem até 30 dias de uso contínuo.
+4. Garantia e Entrega Global (FAQ):
+   - Garantia internacional Nexus de 3 anos com substituição expressa em todos os produtos da pré-venda.
+   - As remessas do lote VIP começam no 3º trimestre (Q3) de 2026.
+`;
+
+  const FAQ_LOCAL = [
+    {
+      chaves: ["garantia", "entrega", "prazo", "envio", "remessa", "vip", "q3"],
+      resposta: "Todos os produtos da pré-venda possuem garantia internacional Nexus de 3 anos com substituição expressa. As remessas do lote VIP começam no 3º trimestre (Q3) de 2026."
+    },
+    {
+      chaves: ["modu", "desk", "gaveta", "usb", "eletrica", "instalação", "instalacao", "e-ink"],
+      resposta: "O Modu-Desk custa R$ 899,00 na Pré-Venda VIP e não exige instalação elétrica complexa: os módulos usam conexões magnéticas internas para dados e energia, bastando ligar a gaveta base via USB-C."
+    },
+    {
+      chaves: ["camiseta", "spider", "lavar", "maquina", "máquina", "agua", "água", "ip68", "uniforme"],
+      resposta: "A Camiseta Spider Flex (R$ 449,00) pode ser lavada na máquina! Seus micro-circuitos têm certificação IP68 — basta retirar o módulo Bluetooth magnético antes de lavar em ciclo delicado."
+    },
+    {
+      chaves: ["tenis", "tênis", "mcfly", "bateria", "recarga", "carregar", "indução", "cadarço"],
+      resposta: "O Tênis McFly (R$ 1.299,00) acompanha base de carregamento por indução magnética. Uma recarga de 2 horas garante até 30 dias de uso contínuo do sistema Power Laces."
+    },
+    {
+      chaves: ["preço", "preco", "valor", "quanto", "produtos", "coleção", "colecao"],
+      resposta: "Valores da Pré-Venda VIP 2026:\n• Modu-Desk: R$ 899,00\n• Camiseta Spider Flex: R$ 449,00\n• Tênis McFly: R$ 1.299,00\nTodos incluem garantia global de 3 anos."
+    }
+  ];
+
+  const widgetHTML = `
+    <button id="nx-chat-launcher" aria-label="Abrir Assistente Virtual Nexus">🤖</button>
+    <div id="nx-chat-window" role="dialog" aria-label="Assistente Virtual Nexus Tech">
+      <div class="nx-header">
+        <div class="nx-header-info">
+          <span class="nx-status-dot"></span>
+          <div>
+            <p class="nx-header-title">Assistente Nexus Tech</p>
+            <p class="nx-header-sub" id="nx-mode-label">RAG FAQ Ativo</p>
+          </div>
+        </div>
+        <div class="nx-header-btns">
+          <button type="button" id="nx-toggle-settings" title="Configurar API Groq">⚙️</button>
+          <button type="button" id="nx-clear-chat" title="Limpar conversa">🧹</button>
+          <button type="button" id="nx-close-chat" title="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div id="nx-settings-panel">
+        <label for="nx-api-key">Groq API Key (opcional para IA generativa):</label>
+        <input type="password" id="nx-api-key" placeholder="gsk_...">
+        <label for="nx-model-select">Modelo Groq:</label>
+        <select id="nx-model-select">
+          <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
+          <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+          <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+        </select>
+        <button type="button" class="nx-save-btn" id="nx-save-settings">Salvar Configuração</button>
+      </div>
+
+      <div id="nx-messages"></div>
+
+      <div class="nx-quick-pills">
+        <button type="button" class="nx-pill" data-q="Quais são os preços dos produtos?">💰 Preços VIP</button>
+        <button type="button" class="nx-pill" data-q="Como funciona a garantia e entrega?">📦 Garantia & Entrega</button>
+        <button type="button" class="nx-pill" data-q="A Spider Flex pode lavar na máquina?">🕷️ Lavagem</button>
+      </div>
+
+      <form class="nx-input-area" id="nx-chat-form">
+        <input type="text" id="nx-user-input" placeholder="Tire sua dúvida sobre a Nexus Tech..." autocomplete="off">
+        <button type="submit" id="nx-send-btn">Enviar</button>
+      </form>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", widgetHTML);
+
+  const launcher = document.getElementById("nx-chat-launcher");
+  const chatWindow = document.getElementById("nx-chat-window");
+  const closeBtn = document.getElementById("nx-close-chat");
+  const clearBtn = document.getElementById("nx-clear-chat");
+  const settingsBtn = document.getElementById("nx-toggle-settings");
+  const settingsPanel = document.getElementById("nx-settings-panel");
+  const saveSettingsBtn = document.getElementById("nx-save-settings");
+  const apiKeyInput = document.getElementById("nx-api-key");
+  const modelSelect = document.getElementById("nx-model-select");
+  const modeLabel = document.getElementById("nx-mode-label");
+  const messagesBox = document.getElementById("nx-messages");
+  const chatForm = document.getElementById("nx-chat-form");
+  const userInput = document.getElementById("nx-user-input");
+
+  let historico = [];
+
+  const savedKey = sessionStorage.getItem("nexus_groq_key") || "";
+  const savedModel = sessionStorage.getItem("nexus_groq_model") || "llama-3.3-70b-versatile";
+  apiKeyInput.value = savedKey;
+  modelSelect.value = savedModel;
+  atualizarStatusModo();
+
+  function atualizarStatusModo() {
+    const temChave = Boolean(apiKeyInput.value.trim());
+    modeLabel.textContent = temChave ? `Groq IA (${modelSelect.value})` : "RAG FAQ Instantâneo";
+  }
+
+  function extrairContextoAoVivoDaPagina() {
+    const clone = document.body.cloneNode(true);
+    const widget = clone.querySelector("#nx-chat-window");
+    const btn = clone.querySelector("#nx-chat-launcher");
+    if (widget) widget.remove();
+    if (btn) btn.remove();
+
+    const textoPagina = (clone.innerText || "").replace(/\s+/g, " ").trim().slice(0, 4500);
+    return `${BASE_CONHECIMENTO_OFICIAL}\n\n--- CONTEÚDO EXTRAÍDO DA PÁGINA ---\n${textoPagina}`;
+  }
+
+  function adicionarMensagem(texto, remetente) {
+    const div = document.createElement("div");
+    div.className = `nx-msg ${remetente}`;
+    div.textContent = texto;
+    messagesBox.appendChild(div);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+    return div;
+  }
+
+  function iniciarBoasVindas() {
+    if (messagesBox.children.length === 0) {
+      adicionarMensagem(
+        "Olá! Sou a Assistente Virtual da Nexus Innovations. Posso tirar dúvidas sobre o Modu-Desk, Camiseta Spider Flex, Tênis McFly, garantia ou pré-venda.",
+        "bot"
+      );
+    }
+  }
+
+  function responderLocalmente(pergunta) {
+    const p = pergunta.toLowerCase();
+    for (const item of FAQ_LOCAL) {
+      if (item.chaves.some((k) => p.includes(k))) {
+        return item.resposta;
+      }
+    }
+    return (
+      "Posso ajudar com informações sobre o Modu-Desk (R$ 899), Camiseta Spider Flex (R$ 449), " +
+      "Tênis McFly (R$ 1.299), garantia global de 3 anos ou entrega VIP (Q3/2026). " +
+      "Para perguntas abertas com IA generativa, clique em ⚙️ e insira sua chave Groq."
+    );
+  }
+
+  async function processarPergunta(texto) {
+    const pergunta = texto.trim();
+    if (!pergunta) return;
+
+    adicionarMensagem(pergunta, "user");
+    historico.push({ role: "user", content: pergunta });
+
+    const apiKey = apiKeyInput.value.trim();
+    const msgCarregando = adicionarMensagem("Consultando base Nexus Tech...", "bot");
+
+    if (!apiKey) {
+      setTimeout(() => {
+        const resp = responderLocalmente(pergunta);
+        msgCarregando.textContent = resp;
+        historico.push({ role: "assistant", content: resp });
+      }, 250);
+      return;
+    }
+
+    const contextoRAG = extrairContextoAoVivoDaPagina();
+    const systemPrompt =
+      "Você é a Assistente Virtual Oficial da Nexus Innovations (NEXUS.TECH). " +
+      "Responda à dúvida do usuário usando EXCLUSIVAMENTE as informações da base abaixo. " +
+      "Seja direto, cordial e objetivo (máximo de 4 frases). " +
+      "Se a informação não constar na base, responda: 'Essa informação específica não consta na base oficial da Nexus Tech no momento.'\n\n" +
+      contextoRAG;
+
+    try {
+      const response = await fetch(GROQ_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: modelSelect.value,
+          messages: [
+            { role: "system", content: systemPrompt },
+            ...historico.slice(-6)
+          ],
+          temperature: 0.2,
+          max_tokens: 400
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      const respostaIA = data.choices[0].message.content.trim();
+      msgCarregando.textContent = respostaIA;
+      historico.push({ role: "assistant", content: respostaIA });
+    } catch (err) {
+      const fallback = responderLocalmente(pergunta);
+      msgCarregando.textContent = `[Modo Local] ${fallback}`;
+    }
+  }
+
+  launcher.addEventListener("click", () => {
+    chatWindow.classList.toggle("open");
+    iniciarBoasVindas();
+  });
+
+  closeBtn.addEventListener("click", () => chatWindow.classList.remove("open"));
+  settingsBtn.addEventListener("click", () => settingsPanel.classList.toggle("open"));
+
+  saveSettingsBtn.addEventListener("click", () => {
+    sessionStorage.setItem("nexus_groq_key", apiKeyInput.value.trim());
+    sessionStorage.setItem("nexus_groq_model", modelSelect.value);
+    atualizarStatusModo();
+    settingsPanel.classList.remove("open");
+  });
+
+  clearBtn.addEventListener("click", () => {
+    historico = [];
+    messagesBox.innerHTML = "";
+    iniciarBoasVindas();
+  });
+
+  document.querySelectorAll(".nx-pill").forEach((pill) => {
+    pill.addEventListener("click", () => processarPergunta(pill.dataset.q));
+  });
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = userInput.value;
+    userInput.value = "";
+    processarPergunta(val);
+  });
+
+  window.abrirNexusChat = function (perguntaInicial) {
+    chatWindow.classList.add("open");
+    iniciarBoasVindas();
+    if (perguntaInicial) {
+      processarPergunta(perguntaInicial);
+    } else {
+      userInput.focus();
+    }
+  };
+})();
+</script>
         }
     </script>
 </body>
